@@ -1,5 +1,7 @@
 # A cubic saddle at the 77-point M22 code
 
+[Zenodo DOI](https://doi.org/10.5281/zenodo.25741925)
+
 **Independent preprint · 2026-12-29** · [Yuanhongde Wang](https://orcid.org/0009-0002-0915-1481) · [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex)
 
 [Cohn–Kumar, JAMS 20 (2007), p. 107](https://arxiv.org/pdf/math/0607446#page=9). Another proof of the known negative answer for the 77-point Higman–Sims kissing configuration. For the cubic potential (4−r)³ in squared distance, the Hessian is positive semidefinite with nullity 385 modulo rotations, yet each negative-inner-product edge yields third-order descent. A separate rational code gives a global witness. Unlike the logarithmic comparison in [Cohn–de Laat–Leijenhorst, §1.4](https://arxiv.org/pdf/2403.16874v2#page=9), the local proof uses an extremal projection in edge space. No claim about the 105- or 336-point cases.
