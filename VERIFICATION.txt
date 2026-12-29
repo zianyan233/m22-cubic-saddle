@@ -1,0 +1,16 @@
+$ sh verify.sh
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'M22.cubicCM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M22.rawCheck' does not depend on any axioms
+'M22.blockCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M22.testGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M22.testCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M22.testScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M22.oldScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M22.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M22.projectionEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M22.secondVariation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M22.nonedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M22.edgeTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M22.cubicBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0

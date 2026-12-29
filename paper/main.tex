@@ -1,0 +1,370 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{.15in}
+\setlength{\textheight}{8.8in}
+\setlength{\topmargin}{-.55in}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\K}{\mathcal K}
+\title{A cubic saddle at the 77-point M22 code}
+\author{Yuanhongde Wang}
+\date{Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+The $M_{22}$ spherical code is known not to be universally optimal.
+We give another proof of this answer to a question of Cohn and Kumar.
+For the potential $(4-r)^3$ in squared distance, the Hessian at the
+code is positive semidefinite, with nullity 385 after removing rotations.
+Nevertheless, every edge of its negative inner product graph determines
+a direction of strict third-order descent. The proof uses equality in
+a projection bound on edge weights. A separate rational configuration
+gives a formally checked global counterexample.
+\end{abstract}
+
+\section{The question}
+For 77 distinct unit vectors $x_i$ in $\R^{21}$, written as the columns of
+$X$, put $G=X^TX$ and
+\[
+ E_f(X)=\tfrac12\sum_{i\ne j} f(2-2G_{ij}).
+\]
+Universal optimality means minimizing this expression among all such
+configurations for every completely monotonic $f$ on $(0,4]$:
+$(-1)^k f^{(k)}\ge0$ for every integer $k\ge0$, with left derivatives
+at 4. Cohn and Kumar \cite[Definition 1.3 and p.~107]{CK} ask whether
+this holds for the $(21,77,1/12)$ kissing configuration of their
+$(22,100,1/11)$ code. We address only this case, the last one in
+the paragraph beginning \emph{Probably}.
+
+The answer is known. Cohn, de Laat and Leijenhorst
+\cite[\S1.4, p.~9]{CDL} report explicit competitors in their data
+set \cite{data} for logarithmic energy and deduce failure for small
+positive inverse powers by a limit. Their optimality result for
+minimum distance is a different assertion.
+Here we fix a polynomial instead, stay arbitrarily close to the
+given code, and find a signed third variation despite a nonnegative
+second variation. The logarithmic comparison does not imply either
+local statement, and our calculation does not compare logarithmic energies.
+
+Take $f(r)=(4-r)^3$, admissible since its successive signed derivatives
+are $(4-r)^3,3(4-r)^2,6(4-r),6,0,\ldots$. Write
+\[
+ F(X)=\sum_{i,j}(1+G_{ij})^3,\qquad E_f(X)=4F(X)-32\cdot77.
+\]
+Unless otherwise specified, matrix-entry sums count ordered pairs.
+
+\begin{theorem}\label{thm}
+At the $M_{22}$ code, $F$ on the product of spheres is stationary
+with positive semidefinite Hessian. Its kernel modulo infinitesimal
+rotations has dimension 385. For each pair of inner product $-3/8$
+there is a smooth curve $X(t)$ through the code with
+\[
+ F(X(t))=F(X)-\kappa t^3+O(t^4),\qquad \kappa>0.
+\]
+In particular the code is not even a local minimum for $E_f$.
+\end{theorem}
+
+\section{The second variation}
+We use the identification and parameters in
+\cite[\S1.1 and the table of codes on p.~4]{CDL}. The inner products
+off the diagonal are $b=-3/8$ on edges of a strongly regular graph
+with parameters $(77,16,0,4)$ and $a=1/12$ elsewhere. Thus the
+graph is 16-regular, adjacent vertices have no common neighbor, and
+distinct nonadjacent vertices have four. These data suffice throughout.
+With adjacency matrix $A$, all-ones matrix $J$, $c=a-b=11/24$ and $B=2I-A$,
+\[
+ G=aJ+cB,\qquad A^2=12I-4A+4J,\qquad B^2=8B+4J.
+\]
+Thus $G\one=0$ and $G^2=(11/3)G$; its trace gives rank 21, so
+$X\one=0$ and $XX^T=(11/3)I$. The sum of the neighbors of $x_i$
+is $-6x_i$, by $XG=(11/3)X$. The sum over the other shell is
+$5x_i$. Consequently every tangential first variation vanishes.
+
+For a tangent matrix $Y=(y_i)$, $x_i^Ty_i=0$, use the curve
+\[
+ x_i(t)=(x_i+t y_i)(1+t^2\norm{y_i}^2)^{-1/2}.
+\]
+We can assume $M=YX^T$ symmetric, by subtracting $\Omega X$ for
+$\Omega=(3/11)(M-M^T)/2$. Indeed rotation invariance makes every
+rotation direction lie in the Hessian kernel at a stationary point:
+differentiate the identity $dF_Z(\Omega Z)=0$ there in local coordinates.
+Use Frobenius norms on matrices. Put $L=X^TY+Y^TX$,
+$s_i=\norm{y_i}^2$, and write $\sum_{i\sim j}$ for ordered edges.
+
+\begin{lemma}\label{second}
+With this symmetric choice, one third of the coefficient of $t^2$
+in $F(X(t))$ equals
+\[
+ \frac{33}{32}\norm{Y\one}^2+\frac{31}{8}\norm{M}^2+
+ c\left(4(1-a)\norm{Y}^2-\sum_{i\sim j}L_{ij}^2\right).
+\]
+All three terms are nonnegative.
+\end{lemma}
+\begin{proof}
+Write $g=G_{ij}$. The second coefficient of the moving inner product
+is $y_i^Ty_j-g(s_i+s_j)/2$. Thus the desired quantity is
+\[
+ \sum_{i,j}(1+g)^2 y_i^Ty_j-S\norm{Y}^2+
+ (1+a)\norm{L}^2-c\sum_{i\sim j}L_{ij}^2,
+ \quad S=\sum_j (1+G_{ij})^2G_{ij}=\frac{22}3+\frac{55}{288}.
+\]
+The matrix with entries $(1+g)^2$ equals
+$(1-ab)J+(2+a+b)G+(1-a)(1-b)I$ by interpolation.
+Also $\norm{L}^2=2(11/3)\norm{Y}^2+2\tr(M^2)$, and
+$\tr(M^2)=\norm{M}^2$. Substitution gives the formula.
+
+The 16 neighbors of $i$ have pairwise inner product $a$.
+The list $(x_j^Ty_i)_{j\sim i}$ sums to zero since $y_i$ is tangent.
+On zero-sum coefficients the neighbor Gram matrix acts as
+$(1-a)I$. Hence
+\[
+ \sum_{j\sim i}(x_j^Ty_i)^2\le(1-a)\norm{y_i}^2,
+\]
+with equality precisely when $y_i$ is a zero-sum combination of the
+neighbors. Indeed, the map from zero-sum coefficients to their linear
+combination is a scaled isometry, and its adjoint on $y_i$ gives this
+list. Summing and using $(u+v)^2\le2(u^2+v^2)$ proves the assertion.
+\end{proof}
+
+\section{Finding a flat direction at every edge}
+Regard a real function on the 616 unordered edges as a symmetric
+matrix $W$ zero elsewhere. Give this space the norm
+$\norm{W}_e^2=\sum_{\{i,j\}\,\mathrm{edge}}W_{ij}^2$ (no doubling).
+Define
+\[
+ \K=\{W:W\one=0,\ XWX^T=0\}.
+\]
+By the equality cases in Lemma~\ref{second}, the kernel on the
+symmetric slice is precisely $Y=XW$ for $W\in\K$. In fact
+each $y_i$ has unique zero-sum neighbor coefficients $W_{ji}$,
+and $x_j^Ty_i=(1-a)W_{ji}$ on edges. Equality in the two-term
+square inequality makes these coefficients symmetric. Conversely
+the stated conditions imply tangency, both vanishing moments and
+both equality conditions. The correspondence is injective by the
+scaled isometry.
+
+\begin{lemma}\label{flat}
+The dimension of $\K$ is 385. Fix any edge $uv$.
+Write $U=N(u)\setminus\{v\}$, $V=N(v)\setminus\{u\}$,
+$P=U\cup V$, and $R$ for the remaining 45 vertices outside
+$P\cup\{u,v\}$. There is a member of $\K$ with the following weights.
+\[
+\begin{array}{c|rrrrr}
+\text{edges}&uv&uU,\ vV&UV&PR&RR\\ \hline
+\text{number}&1&30&45&360&180\\
+\text{weight}&-45&3&3&-1&1
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+Row sums impose at most 77 conditions. Subject to them, $XWX^T$
+is orthogonal to each $x_i x_i^T$, since
+$(GWG)_{ii}=c^2(BWB)_{ii}=0$: the terms linear in $A$ vanish by
+row sums and the term $AWA$ has zero diagonal by triangle-freeness.
+These 77 test matrices are independent. Their Gram matrix is
+$-abJ+(a+b)G+(1-a)(1-b)I$, which is positive definite since
+$-ab>0$ and $(1-a)(1-b)+(a+b)11/3>0$.
+Thus at most $231-77$ further conditions remain, and
+$\dim\K\ge616-77-(231-77)=385$.
+
+The sets $U,V$ are disjoint independent sets of size 15.
+Each vertex in $U$ has three neighbors in $V$ by counting common
+neighbors with $v$, and likewise in reverse. Each vertex in $R$
+has four neighbors in each of $U,V$. This gives the counts.
+
+Scale a member of $\K$, if nonzero at $uv$, so that $W_{uv}=-45$.
+The column sums of weights are then $-45$, $90$, $135$, $-360$ and $180$.
+The second follows from the row sums at $u,v$. For the third,
+\[
+ 0=(BWB)_{uv}=4W_{uv}+(AWA)_{uv}
+ =-180-45+90+\sum_{i\in U,j\in V}W_{ij}.
+\]
+The last two sums follow by summing rows in $P$ and $R$.
+Cauchy--Schwarz on the five classes gives
+\[
+ \norm{W}_e^2\ge 2025+270+405+360+180=3240,
+\]
+with equality only for the displayed weights.
+
+Let $Q$ be orthogonal projection onto $\K$ in edge space.
+For a coordinate vector $e$ with $Q_{ee}>0$, the vector
+$-45Qe/Q_{ee}$ has the prescribed coordinate and squared norm
+$2025/Q_{ee}$. Thus every diagonal entry is at most $5/8$.
+Their sum is $\dim\K\ge385=616\cdot5/8$. Equality everywhere
+proves both claims, without an edge-transitivity assumption.
+\end{proof}
+
+The construction fixes a direction without solving a system of equations.
+Specifically, the five weights depend only on incidence with the chosen
+edge and its two neighborhoods. The projection argument certifies all
+entries of $XWX^T=0$, not just the single entry tested at $uv$ in
+$GWG$. This distinction matters in the next calculation.
+\newpage
+\section{The first nonzero term}
+Choose $W$ from Lemma~\ref{flat} and take $Y=XW$. Set
+\[
+ H=BW+WB,\qquad K=WBW,\qquad z_{ij}=(s_i+s_j)/2.
+\]
+Thus $L=cH$, $Y^TY=cK$, and $BWB=0$ because $GWG=0$ and
+$W\one=0$. In particular $BK=KB=0$ and $\tr(HK)=0$.
+On the diagonal $H$ vanishes by row sums; on edges $H_{ij}=4W_{ij}$
+by triangle-freeness. Since $H\one=0$, each row of $H$ sums to
+zero separately on each shell.
+
+Write $h=H_{ij}$, $k=K_{ij}$, $z=z_{ij}$ for this paragraph.
+The moving inner product is
+\[
+ g+cht+(ck-zg)t^2-zcht^3+O(t^4).
+\]
+In the cubic coefficient of $F$, every term containing $z$ is
+a multiple of $zh$ with multiplier depending only on $g$.
+These terms sum to zero by the separate shell sums and symmetry.
+The remaining terms are $c^3h^3+6c^2(1+g)hk$.
+Subtracting $6c^2(1+a)\tr(HK)=0$ from the sum shows that
+the cubic coefficient divided by $c^3$ is
+\begin{equation}\label{eq:third}
+ \sum_{i,j} H_{ij}^3-6\sum_{i\sim j}H_{ij}K_{ij}.
+\end{equation}
+
+\paragraph{Nonedges.}
+For distinct nonneighbors $i,j$,
+\[
+ H_{ij}=-\sum_{\ell\in N(i)\cap N(j)}(W_{i\ell}+W_{j\ell})\le24.
+\]
+Indeed the upper bound is 8 unless the special weight $-45$ occurs.
+In that case we may take $i=u$, $j\in V$. The common neighbors
+are $v$ and three members of $U$, giving $45-7\cdot3=24$.
+Also
+\[
+ \norm{H}^2=2\tr(B^2W^2)=16\tr(BW^2)=32\norm{W}^2,
+\]
+by $BWB=0$, $B^2=8B+4J$, and $\tr(AW^2)=0$ since there
+are no triangles. The edges account for $16\norm{W}^2$. The
+nonedge contribution to \eqref{eq:third} is therefore at most
+$24\cdot16\cdot6480=2488320$, using $h^3\le24h^2$.
+
+\paragraph{Edges.}
+For an edge $ij$ put $w=W_{ij}$, $I=N(i)\setminus\{j\}$,
+$D=N(j)\setminus\{i\}$ and
+\[
+ T_{ij}=\sum_{\ell\in I,\,m\in D,\ \ell\sim m}W_{i\ell}W_{jm}.
+\]
+The bipartite graph between $I$ and $D$ is 3-regular by the same
+common-neighbor count as before. In $(WAW)_{ij}$ the omitted row
+$\ell=j$ and column $m=i$ each sum to zero, with intersection
+$w^2$. Hence $(WAW)_{ij}=T_{ij}-w^2$. As $(W^2)_{ij}=0$,
+we obtain $K_{ij}=w^2-T_{ij}$. Each ordered edge contributes
+\[
+ (4w)^3-24w(w^2-T_{ij})=40w^3+24wT_{ij}.
+\]
+
+At $uv$, $T_{uv}=45\cdot9=405$. For $i=u$, $j\in U$, the weights
+from $u$ to $I$ are 3 except at $v$. If that exception were also 3,
+the sum would be $9(-3)$ by the row sum at $j$. The correction
+is $-48\cdot9$ since $v$ sees three vertices of $D$, all in $V$
+and joined to $j$ with weight 3. Thus $T_{ij}=-459$, also for $vV$.
+
+For $UV,PR,RR$ the absolute bounds on $T_{ij}$ are respectively
+$189,135,45$. To see this, multiply three times the maximum absolute
+weight on the first side by the sum of absolute weights on the
+second. On $UV$ these two statistics are $3,21$ (a vertex in $P$
+has four weights 3 and twelve weights $-1$, with one 3 removed).
+On $PR$ they are $3,15$, and on $RR$ they are $1,15$.
+Including both orientations gives the following upper bounds:
+\[
+\begin{array}{c|r|r|r}
+\text{class}&\text{ordered count}&w&\text{total contribution}\\ \hline
+uv&2&-45&-8164800\\
+uU,\ vV&60&3&-1918080\\
+UV&90&3&1321920\\
+PR&720&-1&2304000\\
+RR&360&1&403200
+\end{array}
+\]
+Adding the nonedges bounds \eqref{eq:third} by $-3565440$.
+This proves Theorem~\ref{thm}:
+the linear and quadratic variations vanish, and for sufficiently
+small positive $t$ the energy decreases. Distinctness persists by
+continuity and finiteness. Negative $t$ gives the other sign.
+
+\section{A rational witness}
+There is a useful distinction between the global and local questions.
+For the former, even the existence of a spherical 3-design suffices.
+Bajnok's constructions \cite{Baj} cover $S^{20}$ with 77 points.
+Each row of its score sums to $77(1+3/21)=88$ by the first three
+spherical moments. The $M_{22}$ row exceeds this by $55/288$.
+This observation does not produce nearby competitors. Nor would
+we infer a local result from the two orthogonal pentagons used for
+a different code in \cite[p.~107]{CK}.
+
+For a self-contained exact certificate, use seven mutually orthogonal
+coordinate triples. In each put the following eleven vectors divided
+by 21, with each sign taken once:
+\[
+\begin{gathered}
+ (0,0,21),\quad(19,-4,8),\quad(6,\pm18,9),\quad(-16,\pm11,8),\\
+ (14,\pm7,-14),\quad(-4,\pm16,-13),\quad(-16,4,-13).
+\end{gathered}
+\]
+Call the resulting code $Z$. The integer triples $p$ are distinct,
+have squared norm 441, and direct summation over one block gives
+$\sum_{p,q}(441+p^Tq)^3=20891376028$. Between blocks each score
+summand is 1. Thus
+\[
+ \begin{split}
+ F(Z)&=7(20891376028/441^3+726),\\
+ F(X)&=77\big[8+16(5/8)^3+60(13/12)^3\big],\\
+ E_f(X)-E_f(Z)&=1414197373/98018424>0.
+ \end{split}
+\]
+This rational code need not be a design. It is a global witness,
+not a point asserted to lie on the local curve.
+
+\newpage
+\section{Verification boundary}
+With Lean 4.36.0 and the compiled Mathlib dependencies on
+\texttt{LEAN\_PATH}, run \texttt{sh verify.sh}.
+In \texttt{Key.lean}, \texttt{M22.answer} proves the strict comparison
+and failure of universal optimality for every unit code with the
+stated two-shell profile. Labels are seven blocks of eleven and
+coordinates seven triples. Squared distance is evaluated on unit
+vectors as $2-2G_{ij}$; the energy subtracts the diagonal.
+The derivative chain in \texttt{cubicCM} uses derivatives within
+$(0,4]$. The integer block calculation is kernel checked. In particular, the
+certificate does not call an external optimizer or take a computed
+energy as a hypothesis.
+The identification of the named code comes from \cite{CDL}, not a
+formal construction. For the local argument only scalar implications
+are checked: equality of the five budgets, simplification of the
+second variation, and the cubic inequalities. The matrix, projection,
+graph and Taylor arguments proving Theorem~\ref{thm} are on paper.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{Baj}
+B.~Bajnok, \href{https://arxiv.org/abs/2404.15544}{Constructions of
+spherical 3-designs}, Graphs Combin. \textbf{14} (1998), 97--107.
+\bibitem{CK}
+H.~Cohn and A.~Kumar,
+\href{https://doi.org/10.1090/S0894-0347-06-00546-7}{Universally
+optimal distribution of points on spheres}, J. Amer. Math. Soc.
+\textbf{20} (2007), 99--148.
+\href{https://arxiv.org/pdf/math/0607446\#page=9}{Question on p.~107}.
+\bibitem{CDL}
+H.~Cohn, D.~de Laat and N.~Leijenhorst,
+\href{https://arxiv.org/pdf/2403.16874v2\#page=9}{Optimality of
+spherical codes via exact semidefinite programming bounds},
+arXiv:2403.16874v2, 2026, especially \S\S1.1 and 1.4.
+\bibitem{data}
+H.~Cohn, D.~de Laat and N.~Leijenhorst,
+\href{https://hdl.handle.net/1721.1/153928}{Data for the preceding paper},
+DSpace@MIT, cited as [30] in \cite{CDL}.
+\end{thebibliography}
+\end{document}
